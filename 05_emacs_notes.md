@@ -913,40 +913,6 @@ by this map.
 - `project-prefix-map` is for characters that follow `C-x p`, used for project-related commands
 
 
-### Project commands
-
-A project is a collection of files used for producing one or more programs.
-
-`C-x p f` Visit a project file, can omit the leading directories (**project-find-file**)
-
-`C-x p g` Find matches for a regexp in all files that belong to the current project
-(**project-find-regexp**).
-
-`M-x project-search`
-Interactively search for regexp matches in all files that belong to the current
-project.
-
-`C-x p r` Perform query-replace for a regexp in all files that belong to the current project
-(project-query-replace-regexp).
-
-`C-x p D` Run Dired in the current project’s root directory (project-dired).
-
-C-x p v Run vc-dir in the current project’s root directory (project-vc-dir).
-
-C-x p s Start an inferior shell in the current project’s root directory (project-shell).
-
-C-x p e Start Eshell in the current project’s root directory (project-eshell).
-
-C-x p c Run compilation in the current project’s root directory (project-compile).
-
-C-x p ! Run shell command in the current project’s root directory (project-shellcommand).
-
-C-x p & Run shell command asynchronously in the current project’s root directory
-(project-async-shell-command).
-
-C-x p o Run the next command in the current project (project-any-command).
-
-
 ## Key Binding
 
 If you want to use a different key-binding, you can add the following to your Emacs configuration (`.emacs` or `init.el`)
@@ -1253,17 +1219,17 @@ Visiting a file means reading its contents into an Emacs buffer so you can edit 
 
 
 
-# File Management - Dired
+## Dired
 
 Dired makes an Emacs buffer containing a listing of a directory, and optionally some of its subdirectories as well. You can use the normal Emacs commands to move around in this buffer, and special Dired commands to operate on the listed files. Dired works with both local and remote directories.
 
-## Entering
+### Entering
 
 `C-x d` Invoke Dired (**dired**)
 
 ​	This reads a **directory's name** using the minibuffer, and opens a *Dired buffer* listing the files in that directory.
 
-## Navigation
+### Navigation
 
 All the usual Emacs cursor motion commands are available in Dired buffers. The keys `C-n` and `C-p` are redefined to run **dired-next-line** and **dired-previous-line**, respectively, and they put the cursor at the beginning of the file name on the line, rather than at the beginning of the line.
 
@@ -1275,7 +1241,7 @@ All the usual Emacs cursor motion commands are available in Dired buffers. The k
 - `M-s f M-C-s` (**dired-isearch-filenames-regexp**)
 ​	Does the same, using a regular expression search.
 
-## Deleting
+### Deleting
 
 - `d`	Flag this file for deletion (**dire-flag-file-deletion**)
 
@@ -1287,13 +1253,13 @@ All the usual Emacs cursor motion commands are available in Dired buffers. The k
 
 
 
-## Renaming
+### Renaming
 
 - `R`   Rename the file name under current cursor in `minibuffer`, (`M-n` to prefill the `minibuffer` with old name)
 
 
 
-## Visiting
+### Visiting
 
 There are several Dired commands for visiting or examining the files listed in the Dired buffer. All of them apply to the current line's file; if that file is really a directory, these commands invoke Dired on that subdirectory (making a separate Dired buffer)
 
@@ -1306,6 +1272,37 @@ There are several Dired commands for visiting or examining the files listed in t
 `^`	Visit the parent directory of the current directory (**dired-up-directory**)
 
 `g` Update the entire contents of the Dired buffer (**revert-buffer**).
+
+
+## Project commands
+
+A project is a collection of files used for producing one or more programs.
+
+`C-x p f` Visit a project file, can omit the leading directories (**project-find-file**)
+
+`C-x p g` Find matches for a regexp in all files that belong to the current project (**project-find-regexp**).
+
+`M-x project-search`
+	Interactively search for regexp matches in all files that belong to the current project.
+
+`C-x p r` Perform query-replace for a regexp in all files that belong to the current project (**project-query-replace-regexp**).
+
+`C-x p D` Run Dired in the current project’s root directory (**project-dired**).
+
+C-x p v Run vc-dir in the current project’s root directory (project-vc-dir).
+
+C-x p s Start an inferior shell in the current project’s root directory (project-shell).
+
+C-x p e Start Eshell in the current project’s root directory (project-eshell).
+
+C-x p c Run compilation in the current project’s root directory (project-compile).
+
+C-x p ! Run shell command in the current project’s root directory (project-shellcommand).
+
+C-x p & Run shell command asynchronously in the current project’s root directory
+(project-async-shell-command).
+
+C-x p o Run the next command in the current project (project-any-command).
 
 
 
