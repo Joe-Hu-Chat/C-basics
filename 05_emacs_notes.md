@@ -992,20 +992,21 @@ Accommodate to loading themes in un-known background mode, like from SSH termina
 ```
 
 
-## Text-based Table
+## Table
 
 `M-x table-fixed-width-mode`
 	To toggle the automatic table resizing feature
 `M-x table-insert`
 	Prompts for the number of table columns, rows, cell width and cell height
-
+`M-x toggle-truncate-lines`
+	Toggle to truncate lines when line width exceeding window width
 
 
 ### Org Table mode
 
 Add the content below in `.emacs` to enable `orgtbl-mode` in rst file editing
 
-```
+```elisp
 ;; First ensure Org is loaded
 (require 'org)
 ;; enable ORG table mode in rst file
@@ -1013,12 +1014,11 @@ Add the content below in `.emacs` to enable `orgtbl-mode` in rst file editing
 ```
 
 
-
 ref: https://orgmode.org/manual/Built_002din-Table-Editor.html
 
 **Table example**
 
-```
+```text
 | Name  | Phone | Age |
 |-------+-------+-----|
 | Peter |  1234 |  17 |
@@ -1037,7 +1037,6 @@ A table is re-aligned automatically each time you press `TAB`, `RET` or `C-c C-c
 - `C-c C-c` 	re-align tables
 - `TAB` 		re-align tables, also moves to the next field
 - `RET`			re-align tables, also moves to the next row,
-
  				and creates new table rows at the end of the table or before horizontal lines.
 
 
@@ -1045,15 +1044,15 @@ A table is re-aligned automatically each time you press `TAB`, `RET` or `C-c C-c
 
 For **RST tables**, manual separator adjustment is often needed after content changes, while **Org tables** handle alignment automatically on `TAB`/`C-c C-c`.
 
-Convert Org table to RST table:
+*Org table* -> *RST table*:
 
 - `M-x orgtbl-to-rst`
 - `C-c |`
 
+*Org table* <- *RST table*:
 
-Convert RST table to Org table:
+- `M-x org-table-convert-region`
 
-- `M-x org-table-convert_region`
 
 
 # Extentions
