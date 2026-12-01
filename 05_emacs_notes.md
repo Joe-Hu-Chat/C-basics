@@ -788,19 +788,23 @@ The manipulations in the list can be directly performance by prefixing `C-h`, li
 `C-h x` Help information for a command
 
 
+
 # Advanced misc
 
-## Extending The Command Set
+Advanced settings to facilitate emacs usage.
+
+
+## Extend Command Set
 
 There are many, many more Emacs commands than could possibly be put on all the **control** and **meta** characters. Emacs get around this with the **X** (eXtend) command. This comes in two flavors:
 
-- `C-x` Character eXtend. Followed by **one character**
-- `M-x` Named command eXtend. Followed by **a long name**
+- `C-x` *Character eXtend*. Followed by **one character**
+- `M-x` *Named command eXtend*. Followed by **a long name**
 
 
 ### Prefix-Key
 
-The definitions of `C-c`, `C-x`, `C-h`, and `ESC` as prefix keys appear in the global map, so these
+The definitions of `C-c`, `C-x`, `C-h`, and `ESC` as prefix keys appear in the *global map*, so these
 prefix keys are always available.
 
 Some prefix keymaps are stored in variables with names:
@@ -864,7 +868,7 @@ You cannot use `C-g` to get out of a recursive editing level. This is because `C
 
 
 
-## Compiling in Emacs
+## Compile in Emacs
 
 To run make or another compilation command, type `M-x compile`. This reads a shell
 command line using the minibuffer, and then executes the command by running a shell
@@ -936,6 +940,24 @@ Just as you can run a compiler from Emacs and then visit the lines with compilat
 `M-|` Run a shell command using the region as input (**shell-command-on-region**)
 
 
+### Shell History Ring
+
+`M-p` 
+`C-UP` Fetch the next earlier old shell command (`comint-previous-input`).
+
+`M-n` 
+`C-DOWN` Fetch the next later old shell command (`comint-next-input`).
+
+`M-r` Begin an incremental regexp search of old shell commands (`comint-historyisearch-backward-regexp`).
+
+`C-c C-x` Fetch the next subsequent command from the history (`comint-get-nextfrom-history`).
+
+`C-c .` Fetch one argument from an old shell command (`comint-input-previousargument`).
+
+`C-c C-l` Display the buffer’s history of shell commands in another window (`comintdynamic-list-input-ring`).
+
+
+
 ## Variables
 
 A *variable* is a Lisp symbol which has a value. The symbol's name is also called the *variable name*. A variable name can contain any characters that can appear in a file, but most variable names consist of ordinary words separated by hyphens.
@@ -992,13 +1014,14 @@ Accommodate to loading themes in un-known background mode, like from SSH termina
 ```
 
 
+
 ## Table
 
 `M-x table-fixed-width-mode`
 	To toggle the automatic table resizing feature
 `M-x table-insert`
 	Prompts for the number of table columns, rows, cell width and cell height
-`M-x toggle-truncate-lines`
+`M-x toggle-truncate-lines` (`C-x x t`)
 	Toggle to truncate lines when line width exceeding window width
 
 
@@ -1036,8 +1059,7 @@ A table is re-aligned automatically each time you press `TAB`, `RET` or `C-c C-c
 
 - `C-c C-c` 	re-align tables
 - `TAB` 		re-align tables, also moves to the next field
-- `RET`			re-align tables, also moves to the next row,
- 				and creates new table rows at the end of the table or before horizontal lines.
+- `RET`			re-align tables, also moves to the next row, and creates new table rows at the end of the table or before horizontal lines.
 
 
 **Org table vs RST table**
