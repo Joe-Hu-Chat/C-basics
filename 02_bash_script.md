@@ -41,7 +41,9 @@ main "$@"
   # continue in original dir
 ```
 
-# OpenSSH Fozen issue
+# SSH
+
+## OpenSSH Fozen issue
 
 SSH runs over a **TCP connection**. If the remote machine reboots abruptly, it may disappear without sending TCP **FIN** or **RST**. The client therefore may not realize the connection is dead and continues waiting on a socket its local TCP stack still considers potentially valid. Even after the server comes back, the **old TCP/SSH connection cannot be restored**, so the terminal can appear frozen.
 
@@ -65,7 +67,7 @@ ServerAliveCountMax 3
 
 This makes SSH detect an unresponsive connection and give up after roughly **90 seconds**.
 
-## OpenSSH escape sequence
+### OpenSSH escape sequence
 
 An OpenSSH escape sequence is a special key combination processed directly by your local SSH client rather than the remote server. By default, these sequences start with a tilde (`~`) and only work immediately after a newline (press `Enter` first).
 
@@ -76,6 +78,50 @@ An OpenSSH escape sequence is a special key combination processed directly by yo
 - `~~` Send literal tilde
 
 `~` is the default escape character. Then, `~~.` will be passed to the second hop in a nested session, with the prefix `~` removed, i.e., the sequence reached at the second hop OpenSSH client is `~.`.
+
+## SSH reverse proxy
+
+Reverse Tunnel connection.
+
+```text
+Host C (Client)           Host B (Jumper)         Host A (Target)
+  |                       |                       |
+  |------ SSH ----------->|                       |
+  |                       |                       |
+  |                       |==== Reverse Tunnel ===|
+  |                       |                       |
+  |------ SSH ------------|---------------------->|
+  |                       |                       |
+```
+
+A reverse tunnel is built from Host A to Host B. 
+
+The tunnel can be established on Host A by `ssh -N -R 2222:localhost:22 userB@B`.
+Then, we can connect from Host B to Host A by `ssh -p 2222 userA@localhost`.
+Using Host B as a jumper, we can connect from Host C by `ssh -J userB@B -p 2222 userA@localhost`,
+or `ssh -o ProxyCommand="ssh userB@B -W localhost:2222" userA@localhost`.
+
+To make the `A -> B` tunnel connect staying alive, and prevent intermediate firewall/NAT, 
+or the SSH server dropping an idle connection, we need to create the tunnel with SSH keepalives:
+`ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -R 2222:localhost:22 userB@B`.
+
+So if the network really disappears, SSH gives up in roughly 90 seconds, rather than hanging indefinitely.
+More importantly, the traffic every 30 seconds generally prevents firewalls/NAT devices from classifying the `A -> B` TCP connection as idle.
+
+Configure in `~/.ssh/config` on Host A, makes this tunnel simple.
+
+```Bash
+Host B
+    HostName B
+    User userB
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+    ExitOnForwardFailure yes
+    RemoteForward 2222 localhost:22
+```
+
+Then, we can make the tunnel connection by `ssh B`.
+
 
 # Wildcard characters
 
