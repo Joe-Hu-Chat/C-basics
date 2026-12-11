@@ -798,8 +798,8 @@ Advanced settings to facilitate emacs usage.
 
 There are many, many more Emacs commands than could possibly be put on all the **control** and **meta** characters. Emacs get around this with the **X** (eXtend) command. This comes in two flavors:
 
-- `C-x` *Character eXtend*. Followed by **one character**
-- `M-x` *Named command eXtend*. Followed by **a long name**
+- `C-x` 	*Character eXtend*. Followed by **one character**
+- `M-x` 	*Named command eXtend*. Followed by **a long name**
 
 
 ### Prefix-Key
@@ -815,6 +815,18 @@ by this map.
 - `ctl-x-4-map` is for characters that follow `C-x 4`.
 - `mode-specific-map` is for characters that follow `C-c`.
 - `project-prefix-map` is for characters that follow `C-x p`, used for project-related commands
+
+#### Other prefixes
+
+- `C-x x` is primarily a prefix for commands related to buffers and windows, particularly commands that manage how buffers are **displayed**.
+
+In Emacs, type:
+```
+C-x x C-h
+```
+This displays all commands available under the `C-x x` prefix.
+
+Note: `C-x x` is not exclusively dedicated to one category. It groups several miscellaneous buffer-related commands, and the exact bindings depend on your Emacs version and configuration.
 
 
 ## Key Binding
@@ -1370,25 +1382,25 @@ If several buffers are modified, it may be time to save some with `C-x s`.
 
 
 
-## Miscellaneous Buffer Operations
+## Other Buffer Operations
 
-`C-x C-q` Toggle read-only status of buffer (**read-only-mode**)
+`C-x C-q` 	Toggle read-only status of buffer (**read-only-mode**)
 
-`C-x x r RET buffer RET`
+`C-x x t`	Truncate lines or not (**toggle-truncate-lines**)
 
-​	Change the name of the current buffer. (**reaname-buffer**)
+`C-x x r RET buffer RET`	 (**reaname-buffer**)
 
-`C-x x u` Rename the current buffer by adding <number> to the end. (**rename-uniquely**)
+`C-x x u` 	Rename buffer by adding number to the end. (**rename-uniquely**)
+
+`C-x x g` 	Revert current buffer without confirmation (**revert-buffer-quick**).
+
+`M-x revert-buffer`
+
+	Revert current buffer and go back to the saved version of the file. Prompts more than `M-x revert-buffer-quick`
 
 `M-x view-buffer RET buffer RET`
 
 ​	Scroll through buffer `buffer` in View mode.
-
-`C-x x g` Go back to the saved version of the file (**revert-buffer-quick**).
-
-`M-x revert-buffer`
-
-Revert the changes and go back to the saved version of the file. Prompts more than `M-x revert-buffer-quick`
 
 
 ## Kill Buffers
