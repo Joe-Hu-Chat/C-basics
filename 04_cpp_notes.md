@@ -1626,7 +1626,254 @@ start.arrive_and_wait(); // Wait all threads reaching before proceeding
 ## mutex
 
 
+# Object Lifetime and Automatic Destruction
 
+## Core Concept
+
+- C++ automatically destroys local objects when they leave their scope.
+- This behavior is defined by the C++ language standard.
+- The compiler generates the necessary destructor calls.
+- No garbage collector is required.
+- Destruction is deterministic, based on object lifetime.
+- Scope-based destruction is not based on whether an object is still being used.
+
+## Basic Example
+```C++
+class MyClass {
+public:
+    MyClass() {
+        std::cout << "Constructed\n";
+    }
+ 
+    ~MyClass() {
+        std::cout << "Destroyed\n";
+    }
+};
+ 
+void foo() {
+    MyClass obj;
+    // obj is destroyed when foo() exits.
+}
+```
+
+- `obj` has automatic storage duration.
+- Its constructor executes when it is created.
+- Its destructor executes when its scope ends.
+- No explicit destructor call is necessary.
+
+
+## Compiler Mechanism
+
+The compiler conceptually transforms:
+
+```C++
+void foo() {
+    MyClass obj;
+    doSomething();
+}
+```
+
+Into:
+
+```C++
+void foo() {
+    MyClass obj;
+    doSomething();
+    obj.~MyClass(); // Conceptual compiler-generated cleanup
+}
+```
+
+- The compiler determines the object's lifetime.
+- It generates destructor calls at the appropriate control-flow points.
+- The CPU executes the generated machine instructions.
+- There is generally no runtime system tracking local object usage.
+
+
+## Stack Memory vs. Object Destruction
+
+For a typical stack-allocated object:
+
+#. Stack space is reserved.
+#. The constructor initializes the object.
+#. The object is used.
+#. The destructor performs cleanup.
+#. Stack storage becomes available for reuse.
+
+Important distinction:
+
+- Destructor: Performs object-specific cleanup.
+- Stack restoration: Reclaims stack storage.
+- These are separate operations.
+
+
+## Early Returns and Exceptions
+```C++
+void foo(bool condition) {
+    MyClass obj;
+ 
+    if (condition)
+        return;
+ 
+    doSomething();
+}
+```
+
+- `obj` is destroyed even when the function returns early.
+- The compiler generates cleanup for all normal exit paths.
+- Destructors also execute during exception stack unwinding.
+- This supports exception-safe resource management.
+
+
+## Destruction Order
+```C++
+void foo() {
+    MyClass a;
+ 
+    {
+        MyClass b;
+    }
+ 
+    MyClass c;
+}
+```
+
+Destruction order:
+
+```Plain Text
+b
+c
+a
+```
+
+Rules:
+
+- Inner-scope objects are destroyed when their scope ends.
+- Objects within the same scope are destroyed in reverse construction order.
+- This is commonly called LIFO destruction.
+
+
+## Stack Objects vs. Heap Objects
+Automatic object
+```C++
+void foo() {
+    MyClass obj;
+}
+```
+
+Automatically destroyed when its lifetime ends.
+Storage is reclaimed automatically.
+Dynamically allocated object
+```C++
+void foo() {
+    MyClass* ptr = new MyClass();
+}
+```
+
+The local pointer disappears when the function exits.
+The dynamically allocated object remains alive.
+Its destructor is not automatically called.
+Without delete, this causes a memory leak.
+
+Correct cleanup:
+
+```C++
+delete ptr;
+```
+
+## Smart Pointers and RAII
+```C++
+void foo() {
+    auto ptr = std::make_unique<MyClass>();
+}
+```
+
+When `foo()` exits:
+
+`ptr` is destroyed.
+Its destructor deletes the owned object.
+`MyClass`'s destructor executes.
+Dynamic storage is deallocated.
+
+This demonstrates **RAII** (Resource Acquisition Is Initialization).
+
+RAII ties resource ownership to object lifetime.
+
+Common applications:
+
+- Dynamic memory management.
+- Mutex locking.
+- File handles.
+- Network connections.
+- Other operating-system resources.
+
+
+## Fundamental Types and Optimization
+```C++
+void foo() {
+    int x = 10;
+}
+```
+`int` has no destructor.
+Its lifetime still ends when the scope exits.
+Its storage becomes available for reuse.
+
+For `class` objects:
+
+Non-trivial destructors may require generated **cleanup code**.
+Trivial destructors generally require no instructions.
+The compiler may optimize away operations without observable effects.
+
+
+## C++ vs. Garbage Collection
+
+C++ automatic objects:
+
+Lifetime determined by language rules.
+Compiler generates destruction logic.
+Destruction occurs at predictable points.
+No garbage collector is required.
+
+Garbage-collected objects:
+
+Memory reclamation generally depends on reachability.
+Collection timing is typically nondeterministic.
+A runtime garbage collector manages reclamation.
+
+
+## Important Subtlety
+```C++
+void foo() {
+    MyClass obj;
+ 
+    use(obj);
+ 
+    // obj is never used again.
+    doSomethingElse();
+}
+```
+
+`obj` is not destroyed immediately after `use(obj)`.
+Its lifetime normally continues until the **scope ends**.
+The compiler does not destroy it merely because it is no longer referenced.
+Optimization may change generated instructions while preserving observable behavior.
+
+
+## Final Takeaways
+
+- The C++ language defines object lifetime.
+- The compiler generates destructor calls.
+- The runtime and CPU execute the generated cleanup instructions.
+- Destruction and memory deallocation are different operations.
+- Automatic objects are destroyed when their lifetime ends, not after their last use.
+- Raw pointers do not automatically destroy dynamically allocated objects.
+- RAII and smart pointers provide automatic resource management.
+- C++ destruction is deterministic, unlike typical garbage collection.
+
+One-Sentence Summary
+
+C++ automatically destroys local objects because the language defines their lifetimes and the compiler generates the necessary destructor calls when those lifetimes end, rather than relying on runtime detection of unused objects.
+
+Notes organization: The material is arranged from language semantics to compiler implementation, memory management, RAII, and optimization, making it easier to revisit individual concepts later.
 
 
 # C++20 features
